@@ -61,3 +61,9 @@ The template uses the exact source name, recipe version, target, patch title and
 ## Credits
 
 The [GetPatched mark](https://github.com/getpatched/platform/blob/caaa1e87a0ec1b798f9c1ce40aa1e5ffaffb02b4/site/brand-mark.svg) and [site](https://getpatched.dev/) supply the identity and headline. The terminal, parcel and thread illustrations were generated for this kit with OpenAI image generation. GetPatched contributions use the [MIT license](LICENSE). The [DM Sans](assets/fonts/dmsans-OFL.txt) and [DM Mono](assets/fonts/dmmono-OFL.txt) files come from [Google Fonts](https://github.com/google/fonts/tree/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl) under the SIL Open Font License. Original package names and third-party marks belong to their owners.
+
+## Themed release artwork
+
+Choose **light** or **dark** in the workflow or add `--theme dark` to a CLI command. The default is light. Themes change the background and contrast independently of the illustration and format.
+
+Platform uses a pinned revision of the same renderer to make downloadable [public media kits](https://getpatched.dev/media). Public announcement kits depend on verified public release evidence. Manual generation here remains available for recipe and historical records. Check each label before sharing.

@@ -71,3 +71,32 @@ test('CLI creates five full-size PNGs with source metadata and protects existing
     assert.match(run().stderr,/preserve existing/)
   } finally { await rm(base,{recursive:true,force:true}) }
 })
+
+test('both themes work across the catalogue and unknown themes fail', () => {
+  for(const item of all) for (const format of Object.keys(formats))
+    assert.ok(post(item, format, 'thread', .1, 'dark').width)
+  const record=select(all,example)
+  const light=post(record,'square','thread',.1,'light').toBuffer('image/png')
+  const dark=post(record,'square','thread',.1,'dark').toBuffer('image/png')
+  assert.notDeepEqual(light,dark)
+  assert.throws(()=>post(record,'square','thread',.1,'other'),/Unknown theme/)
+})
+
+test('workflow defaults to light for older callers without theme input', async () => {
+  const script=await readFile('.github/workflows/art.yml','utf8')
+  assert.match(script,/options: \[light, dark\]\s+default: light/)
+  assert.ok(script.includes('"--theme=${THEME:-light}"'))
+})
+
+test('an empty workflow illustration leaves the package overview choice to the CLI', async () => {
+  const script=await readFile('.github/workflows/art.yml','utf8')
+  assert.ok(script.includes('"--art=$ART"'))
+  const base=await mkdtemp(join(tmpdir(),'getpatched-overview-'))
+  try {
+    const path=join(base,'overview')
+    const result=spawnSync(process.execPath,['scripts/post.mjs','--package=openssh','--target=debian-trixie-amd64',
+      '--art=','--format=square','--out',path],{encoding:'utf8',timeout:30000})
+    assert.equal(result.status,0,result.stderr)
+    assert.equal(JSON.parse(await readFile(join(path,'record.json'))).art,'parcel')
+  } finally { await rm(base,{recursive:true,force:true}) }
+})

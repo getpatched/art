@@ -127,10 +127,13 @@ function headline(c,text,x,y,width,max,min,count,ink) {
   lines.forEach((value,i)=>c.fillText(value,x,y+i*size*1.12))
 }
 
-export function post(record,format,art='thread', scaleFactor=1){
+export function post(record,format,art='thread', scaleFactor=1,theme='light'){
   const [w,h]=formats[format]
-  const ink=art==='terminal'?blue:pine
-  const c=sheet(w*scaleFactor,h*scaleFactor,paper)
+  if (!['light','dark'].includes(theme)) throw Error('Unknown theme')
+  const night=theme==='dark'
+  const ink=night?paper:art==='terminal'?blue:pine
+  const accent=night?'#ff875a':'#bc390f'
+  const c=sheet(w*scaleFactor,h*scaleFactor,night?'#101e38':paper)
   const wide=w>h, tall=h>w*1.5, square=w===h
   // Scale a landscape master to the exact output. Portrait masters reserve room for social controls.
   const scale=wide ? h/840 : 1
@@ -143,19 +146,29 @@ export function post(record,format,art='thread', scaleFactor=1){
   line(c,record.label.toUpperCase(),right,top+brandSize*.79,right-left-brandSize*6.4,wide?26:29,ink,'mono','right',20)
   rule(c,left,right,top+brandSize+42,ink)
 
+  function illustration(x,y,size) {
+    if(night) {
+      c.fillStyle='#ffdfb8'
+      c.beginPath()
+      c.arc(x,y,size*.495,0,Math.PI*2)
+      c.fill()
+      size *= .84
+    }
+    image(c,art,x,y,size)
+  }
   if(wide){
     const textWidth=width*.52
-    image(c,art,width*.765,418,505)
+    illustration(width*.765,418,505)
     line(c,record.source,left-5,365,textWidth,184,ink,840,'left',56)
-    line(c,record.reference,left,446,textWidth,43,'#bc390f','mono','left',27)
+    line(c,record.reference,left,446,textWidth,43,accent,'mono','left',27)
     headline(c,record.title,left,529,textWidth,43,29,3,ink)
   } else {
     const midX=(left+right)/2
     const artSize=tall?458:square?336:415
     const titleY=tall?1024:square?612:786
-    image(c,art,midX,top+(tall?349:square?283:342),artSize)
+    illustration(midX,top+(tall?349:square?283:342),artSize)
     line(c,record.source,midX,titleY,right-left, square?117:155,ink,840,'center',56)
-    line(c,record.reference,midX,titleY+(square?76:80),right-left,43,'#bc390f','mono','center',29)
+    line(c,record.reference,midX,titleY+(square?76:80),right-left,43,accent,'mono','center',29)
     const {size,lines}=wrap(c,record.title,right-left, square?43:48,31,square?2:3)
     const areaTop=titleY+(square?101:109)
     const center=(areaTop+foot)/2

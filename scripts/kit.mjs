@@ -71,7 +71,7 @@ const sample=select(records(await catalogue()),{package:'libgit2',patch:'CVE-202
 for (const [format,dimensions] of Object.entries(formats))
   await save('examples/libgit2/'+format+'-'+dimensions.join('x')+'.png',post(sample,format))
 
-await writeFile('examples/libgit2/record.json',JSON.stringify({...sample,art:'thread'},null,2)+'\n')
+await writeFile('examples/libgit2/record.json',JSON.stringify({...sample,art:'thread',theme:'light'},null,2)+'\n')
 await writeFile('examples/libgit2/alt.txt',sample.alt+'\n')
 await writeFile('examples/libgit2/caption.txt',sample.caption+'\n')
 
