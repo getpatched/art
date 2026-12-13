@@ -8,6 +8,9 @@
   "platform": "Ubuntu 20.04 / amd64",
   "detail": "0.28.4+dfsg.1-2ubuntu0.1+getpatched1",
   "patch": "cve-2026-53584-focal",
+  "cves": [
+    "CVE-2026-53584"
+  ],
   "commit": "76bfb53038992a8bfc52486231de98ff09b4e4e9",
   "sha256": "68fac34287ea839bf425864959c8a19a2b874c79a04af33ee51c5d1f2c31d216",
   "url": "https://github.com/getpatched/packaging-libgit2/blob/76bfb53038992a8bfc52486231de98ff09b4e4e9/patches/CVE-2026-53584-focal.patch",

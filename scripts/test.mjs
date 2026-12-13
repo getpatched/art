@@ -41,6 +41,11 @@ test('selection never guesses a target or claims historical work is current', ()
 
 test('invalid input and unrenderable copy fail closed', () => {
   const row=rows.find(r=>r.state==='recipe')
+  assert.throws(()=>select(all,{package:'curl',patch:'Source package'}),/No matching/)
+  assert.throws(()=>select(all,{package:'libarchive',patch:'Build compatibility'}),/No matching/)
+  for(const id of [undefined, '', 'contains spaces']){
+    assert.throws(()=>records([{...row,patches:[{...row.patches[0],id}]}]),/Invalid patch/)
+  }
   assert.throws(()=>records([{...row,commit:'main'}]))
   assert.throws(()=>records([{...row,patches:[{...row.patches[0],file:'../foo.patch'}]}]))
   assert.throws(()=>post({...select(all,example),title:'x'.repeat(500)},'square'),/editorial review/)

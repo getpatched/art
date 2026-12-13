@@ -24,7 +24,8 @@ export function describe(row, patch) {
   if (history ? target !== null : !/^(?:ubuntu|debian)-[a-z0-9-]+-(amd64|arm64)$/.test(target))
     throw Error('Invalid target')
   if (!history && !/^[0-9][0-9A-Za-z.:+~-]*$/.test(version)) throw Error('Invalid recipe version')
-  if (patch && (!/^[a-zA-Z0-9._+-]+\.patch$/.test(patch.file) || !/^[\da-f]{64}$/.test(patch.sha256) ||
+  if (patch && (typeof patch.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._+-]*$/.test(patch.id) ||
+      !/^[a-zA-Z0-9._+-]+\.patch$/.test(patch.file) || !/^[\da-f]{64}$/.test(patch.sha256) ||
       !['security','build-compatibility'].includes(patch.kind) || state === 'baseline' ||
       !patch.cves.every(c => /^CVE-\d{4}-\d{4,}$/.test(c)) ||
       (patch.kind === 'security') !== Boolean(patch.cves.length) ||
@@ -43,7 +44,7 @@ export function describe(row, patch) {
   const detail = history ? 'Patch history' : version
   const summary = [source, label, reference, platform, detail].join(' · ')
   return {source, state, target, label, title, reference, platform, detail,
-    patch: patch?.id, commit:sha, sha256:patch?.sha256, url,
+    patch: patch?.id, cves: patch?.cves ?? [], commit:sha, sha256:patch?.sha256, url,
     alt: 'GetPatched. ' + summary + '. ' + title + '.',
     caption: summary + '\n' + title + '\n' + url}
 }
@@ -58,7 +59,7 @@ export function records(rows) {
 export function select(items, opts) {
   const choices = items.filter(item => item.source === opts.package &&
     (!opts.target || opts.target === (item.target ?? 'unselected')) &&
-    (opts.patch ? opts.patch === item.patch || item.reference.split(' / ').includes(opts.patch) : !item.patch))
+    (opts.patch ? opts.patch === item.patch || item.cves.includes(opts.patch) : !item.patch))
   if (choices.length !== 1) throw Error(choices.length ?
     'Ambiguous request. Specify --target and the exact --patch ID. Check --list.' :
     'No matching record. Check --list or --live --list.')
