@@ -1,0 +1,17 @@
+{
+  "source": "libgit2",
+  "state": "recipe",
+  "target": "ubuntu-focal-amd64",
+  "label": "Security patch",
+  "title": "Reject submodule filesystem paths outside the repository",
+  "reference": "CVE-2026-53584",
+  "platform": "Ubuntu 20.04 / amd64",
+  "detail": "0.28.4+dfsg.1-2ubuntu0.1+getpatched1",
+  "patch": "cve-2026-53584-focal",
+  "commit": "76bfb53038992a8bfc52486231de98ff09b4e4e9",
+  "sha256": "68fac34287ea839bf425864959c8a19a2b874c79a04af33ee51c5d1f2c31d216",
+  "url": "https://github.com/getpatched/packaging-libgit2/blob/76bfb53038992a8bfc52486231de98ff09b4e4e9/patches/CVE-2026-53584-focal.patch",
+  "alt": "GetPatched. libgit2 · Security patch · CVE-2026-53584 · Ubuntu 20.04 / amd64 · 0.28.4+dfsg.1-2ubuntu0.1+getpatched1. Reject submodule filesystem paths outside the repository.",
+  "caption": "libgit2 · Security patch · CVE-2026-53584 · Ubuntu 20.04 / amd64 · 0.28.4+dfsg.1-2ubuntu0.1+getpatched1\nReject submodule filesystem paths outside the repository\nhttps://github.com/getpatched/packaging-libgit2/blob/76bfb53038992a8bfc52486231de98ff09b4e4e9/patches/CVE-2026-53584-focal.patch",
+  "art": "thread"
+}

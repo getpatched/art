@@ -1,0 +1,65 @@
+name: Make a social post
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Source package (e.g. libgit2)
+        type: string
+        required: true
+      patch:
+        description: Patch ID or CVE (leave empty for a package overview)
+        type: string
+      target:
+        description: Target (e.g. ubuntu-focal-amd64 or unselected)
+        type: string
+      art:
+        description: Illustration
+        type: choice
+        options: [thread, parcel, terminal]
+      live:
+        description: Read current public recipes from getpatched.dev
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  artwork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run kit
+      - name: Render all post sizes
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SOURCE: ${{ inputs.source }}
+          PATCH: ${{ inputs.patch }}
+          TARGET: ${{ inputs.target }}
+          ART: ${{ inputs.art }}
+          LIVE: ${{ inputs.live }}
+        run: |
+          args=("--package=$SOURCE" "--patch=$PATCH" "--target=$TARGET" "--art=$ART")
+          if [[ "$LIVE" == true ]]; then args+=(--live); fi
+          node scripts/post.mjs "${args[@]}"
+      - name: Save images, caption, provenance and alt text
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: social-post
+          path: out/
+          if-no-files-found: error
+          retention-days: 14
