@@ -81,3 +81,9 @@ test('both themes work across the catalogue and unknown themes fail', () => {
   assert.notDeepEqual(light,dark)
   assert.throws(()=>post(record,'square','thread',.1,'other'),/Unknown theme/)
 })
+
+test('workflow defaults to light for older callers without theme input', async () => {
+  const script=await readFile('.github/workflows/art.yml','utf8')
+  assert.match(script,/options: \[light, dark\]\s+default: light/)
+  assert.ok(script.includes('"--theme=${THEME:-light}"'))
+})

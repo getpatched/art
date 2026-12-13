@@ -20,10 +20,12 @@ on:
         description: Illustration
         type: choice
         options: [thread, parcel, terminal]
+        default: thread
       theme:
         description: Color theme
         type: choice
         options: [light, dark]
+        default: light
       live:
         description: Read current public recipes from getpatched.dev
         type: boolean
@@ -57,7 +59,7 @@ jobs:
           THEME: ${{ inputs.theme }}
           LIVE: ${{ inputs.live }}
         run: |
-          args=("--package=$SOURCE" "--patch=$PATCH" "--target=$TARGET" "--art=$ART" "--theme=$THEME")
+          args=("--package=$SOURCE" "--patch=$PATCH" "--target=$TARGET" "--art=${ART:-thread}" "--theme=${THEME:-light}")
           if [[ "$LIVE" == true ]]; then args+=(--live); fi
           node scripts/post.mjs "${args[@]}"
       - name: Save images, caption, provenance and alt text
