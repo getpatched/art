@@ -71,3 +71,13 @@ test('CLI creates five full-size PNGs with source metadata and protects existing
     assert.match(run().stderr,/preserve existing/)
   } finally { await rm(base,{recursive:true,force:true}) }
 })
+
+test('both themes work across the catalogue and unknown themes fail', () => {
+  for(const item of all) for (const format of Object.keys(formats))
+    assert.ok(post(item, format, 'thread', .1, 'dark').width)
+  const record=select(all,example)
+  const light=post(record,'square','thread',.1,'light').toBuffer('image/png')
+  const dark=post(record,'square','thread',.1,'dark').toBuffer('image/png')
+  assert.notDeepEqual(light,dark)
+  assert.throws(()=>post(record,'square','thread',.1,'other'),/Unknown theme/)
+})

@@ -16,5 +16,6 @@
   "url": "https://github.com/getpatched/packaging-libgit2/blob/76bfb53038992a8bfc52486231de98ff09b4e4e9/patches/CVE-2026-53584-focal.patch",
   "alt": "GetPatched. libgit2 · Security patch · CVE-2026-53584 · Ubuntu 20.04 / amd64 · 0.28.4+dfsg.1-2ubuntu0.1+getpatched1. Reject submodule filesystem paths outside the repository.",
   "caption": "libgit2 · Security patch · CVE-2026-53584 · Ubuntu 20.04 / amd64 · 0.28.4+dfsg.1-2ubuntu0.1+getpatched1\nReject submodule filesystem paths outside the repository\nhttps://github.com/getpatched/packaging-libgit2/blob/76bfb53038992a8bfc52486231de98ff09b4e4e9/patches/CVE-2026-53584-focal.patch",
-  "art": "thread"
+  "art": "thread",
+  "theme": "light"
 }

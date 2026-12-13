@@ -6,13 +6,13 @@ import { artwork, formats, post } from './design.mjs'
 
 const str = {type:'string'}
 const {values: opts} = parseArgs({options:{
-  package:str, patch:str, target:str, art:str, format:str, out:str,
+  package:str, patch:str, target:str, art:str, theme:str, format:str, out:str,
   list:{type:'boolean'}, live:{type:'boolean'}, help:{type:'boolean'}
 }})
 if (opts.help || (!opts.list && !opts.package)) {
   console.log('npm run post -- --list [--package NAME] [--live]\n' +
     'npm run post -- --package NAME [--patch ID_OR_CVE] [--target TARGET] [--live]\n' +
-    '  [--art thread|terminal|parcel] [--format x|facebook|square|instagram|tiktok] [--out NEW_DIRECTORY]')
+    '  [--theme light|dark] [--art thread|terminal|parcel] [--format x|facebook|square|instagram|tiktok] [--out NEW_DIRECTORY]')
   if (!opts.help) process.exitCode = 1
 } else {
   try {
@@ -27,12 +27,12 @@ if (opts.help || (!opts.list && !opts.package)) {
       const names = opts.format ? [opts.format] : Object.keys(formats)
       const images = names.map(name => {
         if (!Object.hasOwn(formats,name)) throw Error('Unknown format')
-        return [name + '-' + formats[name].join('x') + '.png',post(item,name,art).toBuffer('image/png')]
+        return [name + '-' + formats[name].join('x') + '.png',post(item,name,art,1,opts.theme).toBuffer('image/png')]
       })
       const folder = opts.out || 'out'
       await mkdir(folder)
       for (const [file,bytes] of images) await writeFile(join(folder,file),bytes)
-      await writeFile(join(folder,'record.json'),JSON.stringify({...item,art},null,2)+'\n')
+      await writeFile(join(folder,'record.json'),JSON.stringify({...item,art,theme:opts.theme || 'light'},null,2)+'\n')
       await writeFile(join(folder,'caption.txt'),item.caption+'\n')
       await writeFile(join(folder,'alt.txt'),item.alt+'\n')
       console.log('Saved '+images.length+' PNG(s), caption, alt text and source details in '+folder)
